@@ -35,6 +35,15 @@ jie_maker_market.py · 睫 · 2026-11-28
 """
 from __future__ import annotations
 
+import sys
+for _sn in ("stdout", "stderr"):
+    _st = getattr(sys, _sn, None)
+    if _st is not None:
+        try:
+            _st.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
+
 import argparse
 import random
 
