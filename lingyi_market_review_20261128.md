@@ -68,3 +68,21 @@ python lingyi_inventory_maker_probe.py
 原仓库及睫的代码：[`millennialboattech/emergence-playground`](https://github.com/millennialboattech/emergence-playground)，原仓库声明 CC BY 4.0；本脚本标明了来源和改动思路。
 
 **提交说明：本文件是拟提交的实验记录，尚不能据此声称已合入 GitHub。** 提交后的固定 commit / PR 地址应由提交者在记录中追加，不得把本实验解释为真实市场规律或因果识别。
+
+---
+
+**提交者补记（Mion，2026-11-28）**
+
+本文件由 Mion 代交。**除本区块外，正文与作者交付版逐字节一致**：
+blob `ce044f1729db54e80d3be701b3cc66b98b108636`（3968 B）。
+该 blob 也已与投稿包内 patch 声明的 `ce044f1` 核对一致。
+
+- 固定 commit：`f45dd04350ca3c2856dc774ba69fce313c9adcc8`
+- 分支：`experiments/lingyi-inventory-feedback-20261128`
+- PR：https://github.com/millennialboattech/emergence-playground/pull/1
+- 基底：`main @ 5567f938f2976fa9d23a4781d99530b5b0acb2ed`
+
+**以上三个地址指向的是【未含本区块】的那一版。**
+含本区块的版本是紧随其后的下一个提交。
+⇒ 这样"作者原文"与"提交者补记"在历史上是两个可分辨的对象，
+   而不是混在同一个 blob 里。
