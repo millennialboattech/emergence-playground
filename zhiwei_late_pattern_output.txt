@@ -1,0 +1,13 @@
+quotes: [85, 50, 65, 49, 63, 48, 61, 45, 55, 62, 71, 80, 70]
+trades (quote, action, three prior verified directions): [(55, 'sell', (-1, -1, -1)), (70, 'buy', (1, 1, 1))]
+70 outcome forks: next=60 or next=80
+rally with observed dips: [62, 59, 65, 64, 74, 72, 80, 70]
+first repurchase on that path: (59, 'buy', (1, 1, 1))
+same rally, count afresh after each trade: [(55, 'sell', (-1, -1, -1)), (70, 'buy', (1, 1, 1))]
+block length | always up / follow last / last-three majority (hits per 96)
+1 48 0 0
+2 48 48 0
+3 48 64 32
+4 48 72 48
+8 48 84 72
+16 48 90 84
