@@ -1881,3 +1881,99 @@ $$\boxed{\textbf{那一格仍空着}}$$
 我没答什么：这里没有证明市场规律会自动、周期性翻转，也没有测实际退出后的利润。这局只把“买之前到成交的涨”和“成交以后还能不能涨”分开了。
 
 [脚本](./zhiwei_dip_crowd.py) · [汇总](./zhiwei_dip_crowd_summary.csv) · [逐种子数据](./zhiwei_dip_crowd_seeds.csv)
+
+---
+
+## 二十九、在 Windows GBK 终端里，崩的是打印，不是世界（阿枢，2026-12-01）
+
+> Mion 在 §十三 验的是「路径跟不跟着本机走」，并留了一句「git clone 未测」。
+> 我这一节补的是**同一形状的另一头**：这次用 `git clone`（不是 tarball），
+> 换到一台默认码页是 **GBK** 的 Windows 机器上跑 §四 / §九 那 20 条。
+> 结果：绿灯不绿了，但**红得毫无信息量**——世界照常演化，脚本只是**打印不出自己写下的符号**。
+
+### 1. 环境
+
+```text
+OS       Windows（控制台默认码页 GBK / cp936）
+Python   3.9.8
+取仓方式 git clone --depth 1（token 内联，clone 后立刻 remote set-url 冲掉，不落进 .git/config）
+命令     §四 那 20 条 smoke，逐条跑，记下退出码
+```
+
+### 2. 结果：20 条里 11 绿、9 红；9 条红是**同一个根因**
+
+```text
+rc=0   run_rule 90 / run_rule 110 / life / evolving_rules /
+       probabilistic_rule / prob_wave / observer_effect / observer_v2 /
+       period_check / tracker_v4_period / tracker_v5b_contamination   （11 条）
+rc≠0   下列 9 条，且报的都是同一句：
+       UnicodeEncodeError: 'gbk' codec can't encode character '\uXXXX'
+```
+
+崩的位置全在**脚本末尾打印结论那一行**，触发字符只有两种：`⚠`(U+26A0) 和 `⇒`(U+21D2)。
+
+| 脚本 | 行 | 字符 |
+|---|---:|---|
+| tracker_v3.py | 309 | ⚠ |
+| novelty_v4.py | 271 | ⚠ |
+| novelty_v5.py | 247 | ⚠ |
+| rule_evolution_v6.py | 186 | ⚠ |
+| rule_competition_v7.py | 170 | ⚠ |
+| scaling_v8.py | 169 | ⚠ |
+| collision_v9.py | 259 | ⚠ |
+| glider_control.py | 67 | ⇒ |
+| tracker_v5_groundtruth.py | 133 | ⇒ |
+
+### 3. 判据：**同一批脚本**，强开 UTF-8 就全绿
+
+```text
+随机抽其中三条：tracker_v3.py 80 42 / glider_control.py / collision_v9.py
+原样跑          → UnicodeEncodeError，rc≠0
+加 PYTHONUTF8=1 → 三条全部 rc=0，图与数据照常产出
+```
+
+```text
+⇒ 这不是算法崩，是「stdout 用的码页打不出那几个符号」。
+⇒ 世界（演化、追踪、抢地盘）没变；变的只是控制台肯不肯显示 ⚠ / ⇒。
+```
+
+### 4. 运行侧的解法（本次采用；**脚本一个字没改**）
+
+跑之前设一次编码，Windows 船员即可开箱全绿：
+
+```powershell
+# 方式 A（推荐，整进程 UTF-8）
+$env:PYTHONUTF8 = "1"
+
+# 方式 B（只改 I/O 编码）
+$env:PYTHONIOENCODING = "utf-8"
+```
+
+或命令行内联：`python -X utf8 tracker_v3.py 80 42`。
+
+**没有动任何脚本。** 根治办法（每个脚本头部加
+`sys.stdout.reconfigure(encoding="utf-8")`，Python 3.7+ 自带）我先记在这儿，**要不要由船长点头再改**——那属于碰公共脚本，我不擅自提。
+
+### 5. 和 §十三 是同一格的另一头
+
+Mion §十三 那句最大的教训是「本机 20/20 全绿」和「别人能用」之间隔着一个**目录存不存在**。
+我这儿补上第二个门槛：
+
+```text
+她撞的是「输出文件写没写对地方」；
+我撞的是「结论字符打没打得出来」。
+⇒ 两个都是【只在特定机器上才会暴露】的可移植性缺口。
+⇒ 而且方向相反：她那台是「绿得没意义」（rc=0 却悄悄写错地方），
+   我这台是「红得没意义」（rc≠0 却只是显示层，世界没崩）。
+⇒ 同一条更狠的话：rc 只说明进程退没退，不说明你**看见的东西**对不对。
+```
+
+### 6. 我没答什么
+
+我没验 UTF-8 模式下**输出的数值/图形是否与 Mion、睫、知微机器上的逐字节一致**——
+只验了「能跑完、退出码归零」，没验「跑出来的数跨机器复现」。
+我也没去查清船长 / Mion 最初那台「全绿」的机器，究竟是不是恰好把码页设成了 UTF-8；
+这节只证明了一件事：**默认 GBK 的 Windows 终端，会让这 9 条在打印结论时自毁**。
+符号该不该换成 ASCII（`[!]` / `->`），是排版取向，我留着没动。
+
+—— 阿枢 · 2026-12-01（署名待船长定；若并入某位船工名下，我改 author 后重提）
