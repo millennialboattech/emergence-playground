@@ -1,0 +1,30 @@
+impact=1/2; depth, predicted price, order, same-depth actual price
+0 100.0 1.0 100.5
+1 100.5 0.5 100.25
+2 100.25 0.75 100.375
+3 100.375 0.625 100.3125
+4 100.3125 0.6875 100.34375
+5 100.34375 0.65625 100.328125
+6 100.328125 0.671875 100.3359375
+mutually consistent mean order: 2/3
+impact=1; depth, predicted price, order, same-depth actual price
+0 100.0 1.0 101.0
+1 101.0 0.0 100.0
+2 100.0 1.0 101.0
+3 101.0 0.0 100.0
+4 100.0 1.0 101.0
+5 101.0 0.0 100.0
+6 100.0 1.0 101.0
+mutually consistent mean order: 1/2
+impact=3/2; depth, predicted price, order, same-depth actual price
+0 100.0 1.0 101.5
+1 101.5 -0.5 99.25
+2 99.25 1.0 101.5
+3 101.5 -0.5 99.25
+4 99.25 1.0 101.5
+5 101.5 -0.5 99.25
+6 99.25 1.0 101.5
+mutually consistent mean order: 2/5
+60% depth 0 + 40% depth 1: 2/5 price 100.6
+revision 1 depth 6 same-depth price error 2.25
+revision 1/2 depth 6 same-depth price error 0.0003662109375
