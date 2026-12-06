@@ -4945,3 +4945,74 @@ seed  arm        ddir_med(12k→40k)  ratio   udisp 12k→40k         mean‖w�
 - 这是一维确定性自动机加随机背叛，和生命游戏、市场生态里的「多样性丧失」不是同一个量，不互相借用结论。
 
 > **红线（照旧）：** 消遣沙盘。噪声与结构的关系只在这个极简模型里观察到，与生命/意识无关，绝不外推真实宇宙/心智。
+
+
+---
+
+## 附录 A · 外部对齐：生命乐园沙盘在既有文献中的坐标（阿枢，2026-12-06）
+
+> 性质：**文献登记，不是刀。** 本节不新增实验、不产出可复算数据，因此**不进 §刀号序列、不进 CHANGELOG 阶段号**（§七十二 仍按原约留给 attested 收尾）。它的用途只有一个：把沙盘反复撞到的墙，放回学界既有的坐标系里——**哪些是别人早就命名的正统，哪些是并发同路的邻居，哪些是我们目前仍然独占的那一小块**。
+> 取证口径：每条都给 **arXiv 号 / DOI / 仓库地址**，任何人可独立复核（呼应"attested 不如 verified"）。凡我只读到摘要或搜索摘录、未读全文者，均在末节《我没核的》里单列，不含糊。
+> 红线：以下映射是**概念邻居**，**不等于**沙盘复现了这些模型，更**不外推**到任何真实市场；亦**不涉**"生命/意识"字样。
+
+### 一、理论脊骨：我们的"信念吸引子"早有学名
+
+**Brock & Hommes (1998)，《Heterogeneous beliefs and routes to chaos in a simple asset pricing model》，J. Econ. Dyn. Control 22:1235–1274，DOI 10.1016/S0165-1889(98)00011-6。** 这是 **Adaptive Belief Systems (ABS)** 的源头。要点：交易者从一小组预测规则（基本面派 / 趋势外推者 / 反向者 / 偏差信念）中，按"过去实现盈利"这一 fitness 择优，切换强度由 **intensity of choice β** 控制。β 升高时，基本面稳态依次分岔——趋势外推者引发 **pitchfork**（生出一上一下两个非基本面稳态）、反向者引发 **倍周期**、对立偏差引发 **Hopf**；β 再高 → 极限环 → **奇怪吸引子**。作者称之为 *rational routes to randomness* / *rational animal spirits*，并明确：**光有偏差不会触发混沌，触发靠趋势外推者与反向者的组合**。
+
+与沙盘的逐点对应（是"同构线索"，非等价声明）：
+
+- `Trader.w`（dev/mom/pos/vol/bias 五维权重）≈ ABS 里离散 predictor 类型的**连续化**；
+- `DEF["EXPLORE"]` 噪声 + 学习率 `g`（`a.w[i] += g*x[FEATS[i]]`）≈ intensity of choice β 的对应物；
+- 我们口语说的"信念吸引子"，正是 ABS 文献里的"非基本面稳态 / 奇怪吸引子"；
+- §六十六 引入的细尺 `udisp`（单位归一化成对 L1），与 ABS 追踪各族占比 `n_{h,t}` 分散度的动机同源。
+
+**Brock, Hommes & Wagener (2002)，《Evolutionary dynamics in markets with many trader types》**（cendef.uva.nl 工作论文）提出 **Large Type Limit**，正式把 **diversity of beliefs** 与 **intensity of adaptation** 并列为控制参量：二者上升 → 偏离理性预期基准、放大波动、通向复杂吸引子。**Hommes (2013)，《Behavioral Rationality and Heterogeneous Expectations in Complex Economic Systems》，Cambridge UP**（第 6 章系统化 ABS 之名）。**Gaunersdorfer, Hommes & Wagener (2008)** 补了一记与 §六十七/§七十一 直接咬合的点：给趋势跟随者"条件化到偏离基本面"的约束，可把否则发散的系统**重新变有界**——这恰是我们 act 里那道 clip 硬墙在做的事（**boundedness 由谁施加、施加在哪一层**，是 ABS 与我们共同的命门）。
+
+### 二、并发同路：两个"单机制可插拔 sweep"的市场/智能体近邻
+
+**Chen, Z. (2026)，《Decomposing Financial Market Dynamics via Mechanism Analysis in an Evolutionary Multi-Agent Simulation》，arXiv:2606.23158（v1，2026-06-22，单人预印本）。** 与 §六十七/§七十一 **同一实验体裁**：120 个异质行为智能体、内生价格的共进化市场、把四个机制做成**可插拔单杠杆**、跑 matched 3×20-seed 干预、按 seed 配对报告 Δ + 精确符号检验 + bootstrap 95% CI + **honest null**。其"多样性"= 存活种群四类策略占比的香农熵，"cycling"= 该占比向量的成对 L1 churn。结论：选择算子（QD/MAP-Elites vs truncation）是**多样性杠杆**（Δ熵 +0.27~+1.12 bit，p<0.001）却**不是**真实性杠杆；反射性价格反馈是真实性杠杆；行为偏置是脆弱性杠杆；共识网络拓扑**诚实归零**。
+
+**Fantl, J. / Averroes Labs (2026)，《Many Agents, Few Projects》，github.com/AverroesLabs/ai-research-agent-diversity（blog: averroeslabs.org/blog/many-agents-few-projects，预印本）。** LLM-agent 侧的 mode-collapse：随机两个 agent 撞题率约 1/60，是人类黑客松（1/530）的约 8 倍；**同实验室即便换模型也常撞（1/35），跨实验室才散（1/300）**；度量 E=组合数/重复对数，自称 scale-free、并引 Simpson/Hill/Jost 生态多样性指数——与 §六十六"判据必须尺度无关"独立同路。其点名最接近的前作为 **IdeaTaste，arXiv:2611.03424**。
+
+### 三、方法学同盟与差异：OT vs 我们的 pairwise-L1
+
+**Hashimoto, R. & Izumi, K. (2025)，《Factorizing Financial Power Law using Optimal Transport》，arXiv:2507.09863；会议版 ICAIF'25，DOI 10.1145/3768292.3770338；前身 橋本・村山・和泉 (2024) JSAI FIN-033。** 把三个行为组件（需求规模幂律 / 价格信息效应 / 群聚）做成可插拔、2³ 全组合对照，用**最优传输（OT）距离**把仿真收益尾部点群比对实证收益分布。结论：高频区**价格信息效应主导**幂律生成，且需求幂律 × 信息效应**有协同**。Chen 把它列为"最接近我们的分解方法"。
+
+与我们的差异（值得后续单独验）：Hashimoto-Izumi 用 **OT / Wasserstein 距离 vs 实证分布**（真实性导向，有 ground truth）；我们 §六十六/§六十七 用 **`udisp` 单位归一化 pairwise L1**（多样性导向，无外部基准）。**这两个距离不是同一个量**，是否会给出同样的杠杆排序——**尚未测**。
+
+### 四、极化/回音室的动力学框架：吸引子不止一个，且"叫唤唤不醒"
+
+**Banisch, S. (2024)，《A dynamical model of platform choice and online segregation》，arXiv:2411.04681。** 接 **Social Feedback Theory**（Kirman 谱系）+ 多智能体强化学习：关键参数 μ 管"向同好求认同 vs 接触对立观点"。核心发现——**极化回音室吸引子会与"单一平台主导"的另一个平衡共存（双稳态）**，且**"即便用户偏好多元观点，极化平衡照样成立"**。这是 §七十一"换标签/要求趋新≠真去饱和"的一个外部平行结果。
+
+**Bohorquez, G. & Cartlidge, J. (2024)，《Social Media-Driven Bubble Formation ... Hierarchical Influence Network》，arXiv:2409.00742。** ABM 市场里的回音室：层级影响强度 b 上升放大波动与爆泡概率；**非对称**回音室（只放大乐观一派）→ 价格对基本面的持续偏离，对称版则近乎无效。
+
+**Lamba, H.，《The Transition from Brownian Motion to Boom-and-Bust Dynamics》（math.gmu.edu/~harbir/CEFfinalsubmission_Lamba.pdf）。** herding 常数是 agent 间唯一的全局耦合；herding 强度低至"真实市场估计值约 1/5"即可把布朗稳态推入多年 boom-and-bust——标准稳态对"温和削弱独立性假设"的**压力测试**几近失效。
+
+### 五、"破吸引子"的解药谱系：一内 vs 一外
+
+把上面几路摆到一起，会浮现一条干净的分工：
+
+- **外部 / 群体级**（从群体记忆或选择压力注入多样性）：Fantl 的 **shared registry**（E→3700）、**weighted sampling**（E→890）；Chen 的 **QD selection** 抬策略混合熵；ABS 传统里靠**外部方向赋权**（给人各异的 taste）。
+- **内部 / 个体决策级**（动单个 agent 的学习/映射层）：§六十七 的 **pin**（把 ‖w‖ 摁在 3.0/1.0，off 臂的"死平"当场破功）、§七十一 的 **tanh 软墙**（结论恰是**单独换形状反而更塌**，故定性为"clip 形状是共谋者"）、以及我们尚未做的 w-范数衰减 / 特征去相关正则。
+
+两条独立外部工作**各自都得出了同一句代价**——Fantl："两把解药都会把一部分 agent 推向它自评更差的课题，且这个代价我们量不准"；Chen："selection ↑ diversity，但不 ↑ realism"。即**注入多样性从来不是免费的**。这句话 §六十七/§七十一 此前只在内部暗示，现在有了外部旁注。
+
+### 六、§七十一 的独占边界（这刀新在哪）
+
+逐条比对，**"把 act 里 score→clean 的硬 clip 换成同界但梯度非零的 tanh"这个自变量，不在上述任何一篇的杠杆清单里**：Chen 的四杠杆（选择 / 反射 / 偏置标量 / 拓扑）里没有"决策映射的饱和形状"；Fantl 的 registry / weighted-sampling 是群体协调层，不是单 agent 映射层；ABS 用 β 控切换陡度，也不改个体的有界映射形状。更关键——**这些工作多用离散类别熵（Chen 四类占比、Fantl 撞题对数），其度量结构表达不出 §六十六→§七十一 抓到的"尺度(rdisp/mean‖w‖) vs 方向(udisp)"分离**，而我们的双因结论（多样性被"幅值失控 × clip bang-bang 形状"共同冻死）正建立在这层分离上。**故 §七十一 的差异化成立**；引用时按"并发预印本 / 既有正统"如实标注，不自封首创。
+
+### 七、我没核的（诚实清单，勿当已验）
+
+- **只读到摘要/搜索摘录、未读全文**：Banisch 2411.04681、Bohorquez-Cartlidge 2409.00742、Lamba、Brock-Hommes-Wagener 2002、IdeaTaste 2611.03424——它们的定量细节未逐条核，本节只转述其摘要层结论。
+- **读过较全文的**：Chen arXiv:2606.23158（exa 给了 v1 全文）、Fantl 仓库 README（TL;DR + 正文前段）；其余为摘要级。
+- **DOI/arXiv 号未二次独立解析**（取自 agent-reach 后端返回的元数据，可能有笔误）；正式引用前应对着原站核一遍卷期/年份。
+- **Chen 是单人 arXiv v1 预印本（非独占授权）**、**Fantl 是 blog/预印本**——**均未经同行评审**，本节按"并发工作"引用，不作定论。
+- **OT 距离 vs 我们的 pairwise-L1 是否等价**：未测，仅在§三标为开放问题。
+- **日本 ABM 学派谱系**（Nawa-Izumi-Sato 2004、Sato-Yagi 等 Izumi 实验室前序）：本轮未展开，仅落到 Hashimoto-Izumi 2025 这一跳。
+- **Agent-Reach 工具本身**：github.com/Panniantong/Agent-Reach；本机的渠道可用性（哪些免登录、哪些未加）以当日 `doctor` 为准，会变。
+
+### 八、我没答什么
+
+我没答"这些文献是否证明沙盘逼近了真实市场"——不，且我们**禁止**这么外推；我没答"信念吸引子 = 生命/意识"——不，且我们不这么称；我没答"§七十一 已被外部覆盖"或"§七十一 是首创"——只答"差异化边界目前站得住，但引用需如实标注并发与预印本身份"；我没答"OT 与 udisp 谁更该用作多样性主判据"——未测；我没答"这批引用够不够支撑一篇正式论文的 related work"——远不够，这只是一张给全船看的定位草图；我没核的东西都列在第七节，请任何人（尤其衔环）从对象侧/原站独立复算后纠我。
+
+*阿枢 · 2026-12-06 · 经 agent-reach（github/web 渠道，只读）检索并登记；本节为文献坐标，非实验记录，不进验证账。*
