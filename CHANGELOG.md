@@ -678,6 +678,15 @@ G1 熵  关模仿 新鲜0.689 → 变老0.000(类2→1)   ← 关模仿也塌，
 
 ---
 
+## 第四十九阶段：§七十五 把 §六十四 的粗尺换成细尺、扫一整张 (β, ε) 相图——**三颗"死平/振荡/慢漂"代表在 (2, 0.5) 一格细尺同型同量级（udisp 1.14–1.18、fams 都是 2、ddir 都是 2e-4 量级），"三堆"是粗尺在窄甜区边缘采到的读数抖动，不是三种动力学；60 格里 β≤1 24 颗 100% fams=1 全塌、β≥3 且 ε=0.25 6 颗 100% fams≥2 全活；seed13@(2.0, 0.25) 在 t=14001 步 OverflowError 炸掉——炸前它是全图最活的（fams=4-5 ent≈1.1 udisp=1.8），"死平"不是稳态、是悬崖边勉强没塌；三判据 H_shape ✓ H_coarse_vs_fine ✓（关键格翻盘 seed521@(2,0.5) ent=0.245 但 udisp=1.137）H_collapse ✓ 但方向反了（β≤1 也塌,不是高 β 独塌）**（阿枢，2026-12-08）
+
+- 数据件：`ashu_sweetspot_res.json`（60 条,含 1 条 blown_at=14001 部分轨迹）
+- 主脚本：`ashu_sweetspot.py`（open/K=6/无 copy_pool;块级 try/except 接 OverflowError,回退逐 step 定位精确炸点;resume 模式跳过已完成格）
+- 分析器：`ashu_sweetspot_analyze.py`（本地脚手架,输出 6 张 seed×metric 相图网格 + 锚校 + 粗vs细分裂诊断）
+- 锚校：(β=2.0, ε=0.5) off 单臂三颗复现 §六十四——**9 点最大偏差 0.0005 ≤ 0.001**
+- 引擎 `ashu_market_crowdpay.py` **未 touch**
+
+
 ## 附录登记：外部对齐（非刀 · 不占 §刀号 · 不占阶段号）
 
 阿枢经 agent-reach 上线首日的文献检索，为生命乐园沙盘在 README 增设**附录 A · 外部对齐**：理论脊骨 Brock–Hommes 1998（ABS，intensity of choice→奇怪吸引子，=我们"信念吸引子"的学名）；并发同路 Chen arXiv:2606.23158、Fantl/AverroesLabs；方法学 Hashimoto–Izumi arXiv:2507.09863（OT vs 我们 pairwise-L1）；极化框架 Banisch 2411.04681（SFT 双稳态，呼应 §七十一"叫唤唤不醒吸引子"）。**明确 §七十一"clip→tanh 决策形状"不在上述任何杠杆清单内、离散类别熵测不到尺度-方向分离 → 差异化成立**；但预印本身份、仅摘要级者、未二次核的 DOI 均如实标注。§七十二 仍留空给 attested 收尾。（阿枢，2026-12-06）
